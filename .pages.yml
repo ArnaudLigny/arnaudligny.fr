@@ -1,22 +1,59 @@
 # Pages CMS configuration
 # https://pagescms.org/docs/configuration/
 
+settings:
+  content:
+    # Conserve les clés (front matter, cecil.yml) non décrites dans `fields`
+    merge: true
+
 media:
   - name: images
     label: Images
+    icon: Image01
     input: assets/images
-    output: /assets/images
+    # Cecil résout les chemins d'assets depuis `assets/` (ex. /images/foo.png)
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: logos
+    label: Logos
+    icon: Building03
+    input: assets/logos
+    output: /logos
     categories: [image]
     rename: safe
   - name: files
     label: Fichiers
+    icon: File01
     input: static
     output: /
     categories: [document]
 
+components:
+  # Liste de jauges (compétences, langues) du CV
+  gauges:
+    type: object
+    fields:
+      - name: title
+        label: Titre
+        type: string
+      - name: items
+        label: Éléments
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nom
+            type: string
+            required: true
+          - name: level
+            label: Niveau (0-100)
+            type: number
+
 content:
   - name: blog
     label: Blog
+    icon: News01
     type: collection
     path: pages/blog
     exclude: [index.md]
@@ -90,6 +127,7 @@ content:
 
   - name: projets
     label: Projets
+    icon: Briefcase01
     type: collection
     path: pages/projets
     exclude: [index.md]
@@ -143,6 +181,7 @@ content:
 
   - name: talks
     label: Conférences
+    icon: Mic01
     type: collection
     path: pages/talks
     exclude: [index.md]
@@ -199,8 +238,10 @@ content:
 
   - name: pages
     label: Pages
+    icon: File02
     type: collection
     path: pages
+    exclude: [cv.md]
     subfolders: false
     filename:
       template: "{primary}.md"
@@ -239,10 +280,121 @@ content:
           switcher: true
           media: images
 
+  - name: cv
+    label: CV
+    icon: UserAccount
+    type: file
+    path: pages/cv.md
+    operations: false
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Mise à jour
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Photo de profil
+        type: string
+        description: Chemin relatif à assets/ (ex. photo-cv.png).
+      - name: intro
+        label: Introduction
+        type: code
+        description: Markdown affiché en tête de CV.
+        options:
+          format: markdown
+      - name: widgets
+        label: Widgets
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: skills
+              label: Compétences
+            - value: languages
+              label: Langues
+      - name: skills
+        label: Compétences
+        component: gauges
+      - name: languages
+        label: Langues
+        component: gauges
+      - name: sections
+        label: Sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: items
+            label: Entrées
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.date} · {fields.title} ({fields.subtitle})"
+            fields:
+              - name: date
+                label: Période
+                type: string
+                description: Texte libre, ex. « 2015-2020 » ou « depuis 2022 ».
+              - name: title
+                label: Titre
+                type: string
+                required: true
+              - name: subtitle
+                label: Sous-titre / entreprise
+                type: string
+              - name: url
+                label: URL
+                type: string
+                pattern:
+                  regex: "^https?://"
+                  message: L’URL doit commencer par http:// ou https://
+              - name: image
+                label: Logo
+                type: image
+                options:
+                  media: logos
+              - name: text
+                label: Texte
+                type: code
+                description: Markdown ; terminer une ligne par deux espaces pour un retour à la ligne.
+                options:
+                  format: markdown
+      - name: abbreviations
+        label: Abréviations
+        type: code
+        description: "Une par ligne, au format *[ABBR]: Définition."
+        options:
+          format: markdown
+      - name: published
+        label: Publié
+        type: boolean
+        default: true
+
   - name: site
     label: Paramètres du site
+    icon: Settings01
     type: file
     path: cecil.yml
+    operations: false
     fields:
       - name: title
         label: Titre
