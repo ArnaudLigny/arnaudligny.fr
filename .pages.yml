@@ -19,7 +19,7 @@ media:
     label: Logos
     icon: Building03
     input: assets/logos
-    output: /logos
+    output: assets/logos
     categories: [image]
     rename: safe
   - name: files
