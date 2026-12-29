@@ -7,7 +7,6 @@ years: [2026]
 image: images/2026-12-29-cecil-desktop/sites.png
 typora-root-url: ../../assets
 typora-copy-images-to: ../../assets/images/${filename}
-published: false
 ---
 [Cecil](https://cecil.app), mon générateur de site statique, s’utilise en ligne de commande. C’est très bien pour un développeur, beaucoup moins pour la personne qui doit simplement corriger une page ou publier un article.
 
