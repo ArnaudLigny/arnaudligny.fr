@@ -10,7 +10,7 @@ typora-copy-images-to: ../../assets/images/${filename}
 ---
 [Cecil](https://cecil.app), mon générateur de site statique, s’utilise en ligne de commande. C’est très bien pour un développeur, beaucoup moins pour la personne qui doit simplement corriger une page ou publier un article.
 
-J’ai donc créé [Cecil Desktop](https://desktop.cecil.app/fr/), une application pour Windows et macOS qui réunit tout cela dans une seule fenêtre. Elle est disponible en bêta.
+J’ai donc créé [Cecil Desktop](https://desktop.cecil.app/fr/), une application pour Windows et macOS qui permet d’écrire, de prévisualiser et de publier un site dans une seule fenêtre. Elle est disponible en bêta.
 
 <!-- break -->
 
